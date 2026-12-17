@@ -36,9 +36,8 @@ if (!template.includes('<!--app-head-->') || !template.includes('<!--app-html-->
   throw new Error('dist/index.html is missing <!--app-head--> or <!--app-html--> placeholders.');
 }
 
-const { renderRoute, ALL_INDEXABLE_ROUTES, getSiteConfig } = await import(
-  pathToFileURL(SSR_ENTRY).href
-);
+const { renderRoute, ALL_INDEXABLE_ROUTES, buildLlmsTxt, getSiteConfig } =
+  await import(pathToFileURL(SSR_ENTRY).href);
 
 const { siteUrl, isPlaceholderDomain } = getSiteConfig();
 
@@ -117,9 +116,34 @@ const robotsComment = isPlaceholderDomain
   ? `# PLACEHOLDER SITEMAP DOMAIN (${siteUrl}): Set VITE_SITE_URL and rebuild before production submission\n`
   : '';
 
-const robotsTxt = `${robotsComment}User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
+const robotsTxt = `${robotsComment}User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: ${siteUrl}/sitemap.xml
+`;
 writeFileSync(join(DIST, 'robots.txt'), robotsTxt, 'utf8');
 
+const llmsTxt = buildLlmsTxt();
+writeFileSync(join(DIST, 'llms.txt'), llmsTxt, 'utf8');
+
 console.log(
-  `Pre-rendered ${generatedHtmlPaths.length} routes + sitemap.xml + robots.txt (${isPlaceholderDomain ? 'placeholder domain' : siteUrl}).`,
+  `Pre-rendered ${generatedHtmlPaths.length} routes + sitemap.xml + robots.txt + llms.txt (${isPlaceholderDomain ? 'placeholder domain' : siteUrl}).`,
 );

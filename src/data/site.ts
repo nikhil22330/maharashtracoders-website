@@ -57,7 +57,9 @@ export function getSiteConfig() {
   const gaMeasurementId = readEnv('VITE_GA_MEASUREMENT_ID');
   const googleSiteVerification = readEnv('VITE_GOOGLE_SITE_VERIFICATION');
   const contactEndpoint = readEnv('VITE_CONTACT_ENDPOINT');
-  const ownerPhotoBase = readEnv('VITE_OWNER_PHOTO_BASE').replace(/\/+$/, '');
+  const rawOwnerPhotoBase = readEnv('VITE_OWNER_PHOTO_BASE').replace(/\/+$/, '');
+  const basePrefix = (import.meta.env?.BASE_URL || '/').replace(/\/+$/, '');
+  const ownerPhotoBase = rawOwnerPhotoBase || `${basePrefix}/images/nikhil-thote`;
   const ownerPhotoExt = readEnv('VITE_OWNER_PHOTO_EXT') || 'jpg';
   const rawFormats = readEnv('VITE_OWNER_PHOTO_FORMATS') || ownerPhotoExt;
   const ownerPhotoFormats = rawFormats
@@ -132,6 +134,34 @@ export const PRIMARY_NAV: readonly NavItem[] = [
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
+
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+export const HOME_FAQS: readonly FaqEntry[] = [
+  {
+    question: 'Who is behind MaharashtraCoders?',
+    answer:
+      'MaharashtraCoders is founded and run by Nikhil Thote, a Freelance Website Developer from Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India, and a student at Shreeyash College. You can reach Nikhil directly on WhatsApp (+91 9373189188) or via email at nikhilthote03@gmail.com.',
+  },
+  {
+    question: 'What website development plans and prices does MaharashtraCoders offer?',
+    answer:
+      'MaharashtraCoders offers five Website Development packages starting at ₹1,999 (Starter), ₹3,999 (Basic), ₹7,999 (Standard), ₹12,999 (Premium), and ₹19,999 (Advanced), with features and deliverables customizable per project brief.',
+  },
+  {
+    question: 'Does Nikhil Thote build digital Wedding Websites?',
+    answer:
+      'Yes. MaharashtraCoders builds custom single-link mobile Wedding Websites starting at ₹999, featuring couple welcome details, Haldi/Sangeet/Muhurat/Reception schedules, Google Maps venue directions, photo sections, and WhatsApp RSVP integration.',
+  },
+  {
+    question: 'Which digital services and locations are covered?',
+    answer:
+      'Nikhil Thote builds Website Development, Wedding Websites, E-commerce Website Development, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation projects for businesses and individuals in Chhatrapati Sambhajinagar, Aurangabad, and across Maharashtra.',
+  },
+] as const;
 
 export const REDIRECT_RULES: readonly RedirectRule[] = [
   { from: '/home', to: '/' },

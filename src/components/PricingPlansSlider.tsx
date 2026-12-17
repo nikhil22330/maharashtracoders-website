@@ -88,6 +88,14 @@ export function PricingPlansSlider() {
   const dragOffsetRef = useRef(0);
   const isDraggingRef = useRef(false);
   const dragRafIdRef = useRef(0);
+  const fxRafIdRef = useRef(0);
+  const pendingFxRef = useRef<{
+    card: HTMLElement;
+    clientX: number;
+    clientY: number;
+    tierLevel: number;
+  } | null>(null);
+  const pendingSlideSourceRef = useRef<'arrow' | 'swipe' | 'key' | null>(null);
 
   const latestRef = useRef({
     activeIndex,
@@ -130,27 +138,44 @@ export function PricingPlansSlider() {
   });
   const suppressClickRef = useRef(false);
 
-  const updateCardInteractiveFx = useCallback(
+  const flushCardInteractiveFx = useCallback(() => {
+    fxRafIdRef.current = 0;
+    const fx = pendingFxRef.current;
+    if (!fx || latestRef.current.prefersReduced || fx.tierLevel < 4) return;
+    const rect = fx.card.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const px = Math.max(0, Math.min(100, ((fx.clientX - rect.left) / rect.width) * 100));
+    const py = Math.max(0, Math.min(100, ((fx.clientY - rect.top) / rect.height) * 100));
+    fx.card.style.setProperty('--card-px', `${px.toFixed(1)}%`);
+    fx.card.style.setProperty('--card-py', `${py.toFixed(1)}%`);
+    if (fx.tierLevel === 5) {
+      const rx = ((py - 50) / 50) * -4.5;
+      const ry = ((px - 50) / 50) * 5.5;
+      fx.card.style.setProperty('--card-rx', `${rx.toFixed(2)}deg`);
+      fx.card.style.setProperty('--card-ry', `${ry.toFixed(2)}deg`);
+      fx.card.classList.add('is-touch-reactive');
+    }
+  }, []);
+
+  const scheduleCardInteractiveFx = useCallback(
     (card: HTMLElement, clientX: number, clientY: number, tierLevel: number) => {
       if (latestRef.current.prefersReduced || tierLevel < 4) return;
-      const rect = card.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      const px = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-      const py = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
-      card.style.setProperty('--card-px', `${px.toFixed(1)}%`);
-      card.style.setProperty('--card-py', `${py.toFixed(1)}%`);
-      if (tierLevel === 5) {
-        const rx = ((py - 50) / 50) * -4.5;
-        const ry = ((px - 50) / 50) * 5.5;
-        card.style.setProperty('--card-rx', `${rx.toFixed(2)}deg`);
-        card.style.setProperty('--card-ry', `${ry.toFixed(2)}deg`);
-        card.classList.add('is-touch-reactive');
+      pendingFxRef.current = { card, clientX, clientY, tierLevel };
+      if (fxRafIdRef.current === 0 && typeof window !== 'undefined') {
+        fxRafIdRef.current = window.requestAnimationFrame(flushCardInteractiveFx);
       }
     },
-    [],
+    [flushCardInteractiveFx],
   );
 
   const resetCardInteractiveFx = useCallback((card: HTMLElement) => {
+    if (pendingFxRef.current?.card === card) {
+      pendingFxRef.current = null;
+      if (fxRafIdRef.current !== 0 && typeof window !== 'undefined') {
+        window.cancelAnimationFrame(fxRafIdRef.current);
+        fxRafIdRef.current = 0;
+      }
+    }
     card.style.setProperty('--card-px', '50%');
     card.style.setProperty('--card-py', '35%');
     card.style.setProperty('--card-rx', '0deg');
@@ -275,6 +300,9 @@ export function PricingPlansSlider() {
       if (dragRafIdRef.current !== 0) {
         window.cancelAnimationFrame(dragRafIdRef.current);
       }
+      if (fxRafIdRef.current !== 0) {
+        window.cancelAnimationFrame(fxRafIdRef.current);
+      }
     };
   }, [measureLayout]);
 
@@ -282,13 +310,31 @@ export function PricingPlansSlider() {
     applyDomVisuals(dragOffsetRef.current, isDraggingRef.current);
   }, [activeIndex, hoveredIndex, maxOffsetPx, viewportWidth, prefersReduced, applyDomVisuals]);
 
+  useEffect(() => {
+    const source = pendingSlideSourceRef.current;
+    if (!source) return;
+    pendingSlideSourceRef.current = null;
+    trackPlanAction(WEBSITE_PLANS[activeIndex].name, 'slide');
+  }, [activeIndex]);
+
   const goToPlan = useCallback(
     (index: number, source: 'arrow' | 'dot' | 'swipe' | 'key' = 'dot') => {
       const clamped = Math.max(0, Math.min(TOTAL_PLANS - 1, index));
+      pendingSlideSourceRef.current = source === 'dot' ? null : source;
       setActiveIndex(clamped);
-      if (source !== 'dot') {
-        trackPlanAction(WEBSITE_PLANS[clamped].name, 'slide');
-      }
+    },
+    [],
+  );
+
+  const stepPlan = useCallback(
+    (delta: number, source: 'arrow' | 'swipe' | 'key' = 'arrow') => {
+      setActiveIndex((prev) => {
+        const clamped = Math.max(0, Math.min(TOTAL_PLANS - 1, prev + delta));
+        if (clamped !== prev) {
+          pendingSlideSourceRef.current = source;
+        }
+        return clamped;
+      });
     },
     [],
   );
@@ -360,10 +406,10 @@ export function PricingPlansSlider() {
 
     if (!passed) return;
 
-    if (deltaX < 0 && activeIndex < TOTAL_PLANS - 1) {
-      goToPlan(activeIndex + 1, 'swipe');
-    } else if (deltaX > 0 && activeIndex > 0) {
-      goToPlan(activeIndex - 1, 'swipe');
+    if (deltaX < 0) {
+      stepPlan(1, 'swipe');
+    } else if (deltaX > 0) {
+      stepPlan(-1, 'swipe');
     }
   };
 
@@ -422,10 +468,10 @@ export function PricingPlansSlider() {
       Math.abs(dx) >= SWIPE_THRESHOLD_PX ||
       (Math.abs(dx) >= 18 && velocity >= SWIPE_VELOCITY_THRESHOLD);
 
-    if (passed && dx < 0 && activeIndex < TOTAL_PLANS - 1) {
-      goToPlan(activeIndex + 1, 'swipe');
-    } else if (passed && dx > 0 && activeIndex > 0) {
-      goToPlan(activeIndex - 1, 'swipe');
+    if (passed && dx < 0) {
+      stepPlan(1, 'swipe');
+    } else if (passed && dx > 0) {
+      stepPlan(-1, 'swipe');
     }
   };
 
@@ -444,10 +490,10 @@ export function PricingPlansSlider() {
     }
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      goToPlan(activeIndex + 1, 'key');
+      stepPlan(1, 'key');
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      goToPlan(activeIndex - 1, 'key');
+      stepPlan(-1, 'key');
     }
   };
 
@@ -488,7 +534,7 @@ export function PricingPlansSlider() {
               className="slider-arrow-btn"
               aria-label="Previous pricing plan"
               disabled={activeIndex === 0}
-              onClick={() => goToPlan(activeIndex - 1, 'arrow')}
+              onClick={() => stepPlan(-1, 'arrow')}
             >
               <svg
                 width="16"
@@ -519,7 +565,7 @@ export function PricingPlansSlider() {
               className="slider-arrow-btn"
               aria-label="Next pricing plan"
               disabled={activeIndex === TOTAL_PLANS - 1}
-              onClick={() => goToPlan(activeIndex + 1, 'arrow')}
+              onClick={() => stepPlan(1, 'arrow')}
             >
               <span>Next</span>
               <svg
@@ -623,8 +669,12 @@ export function PricingPlansSlider() {
                         }
                       }}
                       onPointerMove={(event) => {
-                        if (plan.tierLevel >= 4 && event.pointerType !== 'touch') {
-                          updateCardInteractiveFx(
+                        if (
+                          plan.tierLevel >= 4 &&
+                          event.pointerType !== 'touch' &&
+                          !isDraggingRef.current
+                        ) {
+                          scheduleCardInteractiveFx(
                             event.currentTarget,
                             event.clientX,
                             event.clientY,
@@ -635,7 +685,7 @@ export function PricingPlansSlider() {
                       onTouchStart={(event) => {
                         const touch = event.touches[0];
                         if (touch && plan.tierLevel >= 4) {
-                          updateCardInteractiveFx(
+                          scheduleCardInteractiveFx(
                             event.currentTarget,
                             touch.clientX,
                             touch.clientY,
@@ -644,9 +694,12 @@ export function PricingPlansSlider() {
                         }
                       }}
                       onTouchMove={(event) => {
+                        if (isDraggingRef.current || touchStateRef.current.axis === 'x') {
+                          return;
+                        }
                         const touch = event.touches[0];
                         if (touch && plan.tierLevel >= 4) {
-                          updateCardInteractiveFx(
+                          scheduleCardInteractiveFx(
                             event.currentTarget,
                             touch.clientX,
                             touch.clientY,

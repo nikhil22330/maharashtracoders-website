@@ -1,5 +1,6 @@
 import { useRef, type CSSProperties, type PointerEvent } from 'react';
 import { AppLink } from '../components/AppLink';
+import { FaqList } from '../components/FaqList';
 import type { HeroPointerRef } from '../components/Hero3DScene';
 import { Hero3DStage } from '../components/Hero3DStage';
 import { OwnerPhoto } from '../components/OwnerPhoto';
@@ -10,7 +11,7 @@ import { TiltSurface } from '../components/TiltSurface';
 import { ABOUT_CONTENT } from '../data/about';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { SERVICES } from '../data/services';
-import { BRAND, CONTACT } from '../data/site';
+import { BRAND, CONTACT, HOME_FAQS } from '../data/site';
 import { trackWhatsAppClick } from '../lib/analytics';
 
 function renderCleanDomain(domain: string) {
@@ -195,7 +196,7 @@ export function HomePage() {
 
       <ServicesShowcase />
 
-      <section id="studio-overview" className="section section--well">
+      <section id="studio-overview" className="section">
         <div className="container overview-showcase-grid">
           <div className="hero-photo-3d">
             <div className="hero-photo-float">
@@ -263,6 +264,23 @@ export function HomePage() {
               </AppLink>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="faq" className="section" aria-labelledby="home-faq-title">
+        <div className="container">
+          <div className="section-header gsap-section-header">
+            <span className="eyebrow">Quick Answers</span>
+            <h2 id="home-faq-title" className="section-title">
+              Frequently Asked Questions
+            </h2>
+            <p className="section-lead">
+              Direct answers about {BRAND.owner}, {BRAND.name}, website plans
+              from ₹1,999 to ₹19,999, and Wedding Websites starting at ₹999.
+            </p>
+          </div>
+
+          <FaqList faqs={HOME_FAQS} />
         </div>
       </section>
 

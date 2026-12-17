@@ -1,7 +1,10 @@
 import { ABOUT_CONTENT } from '../data/about';
 import { getBlogPostBySlug, BLOG_POSTS } from '../data/blog';
+import { WEBSITE_PLANS } from '../data/plans';
+import { PORTFOLIO_DATA } from '../data/portfolio';
 import { getServiceBySlug, SERVICES } from '../data/services';
-import { BRAND, CONTACT, getSiteConfig } from '../data/site';
+import { BRAND, CONTACT, getSiteConfig, HOME_FAQS } from '../data/site';
+import { WEDDING_PACKAGE_CONFIG } from '../data/wedding';
 
 export interface BreadcrumbItem {
   name: string;
@@ -31,13 +34,30 @@ function absoluteUrl(siteUrl: string, routePath: string): string {
   return normalized === '/' ? `${siteUrl}/` : `${siteUrl}${normalized}`;
 }
 
+function resolveSiteAssetUrl(siteUrl: string, assetPath: string): string {
+  if (/^https?:\/\//i.test(assetPath)) return assetPath;
+  try {
+    const parsed = new URL(siteUrl);
+    const cleanPath = assetPath.startsWith('/') ? assetPath : `/${assetPath}`;
+    const basePath = parsed.pathname.replace(/\/+$/, '');
+    if (basePath && basePath !== '/' && !cleanPath.startsWith(`${basePath}/`)) {
+      return `${parsed.origin}${basePath}${cleanPath}`;
+    }
+    return `${parsed.origin}${cleanPath}`;
+  } catch {
+    return `${siteUrl}${assetPath.startsWith('/') ? assetPath : `/${assetPath}`}`;
+  }
+}
+
 function buildPersonSchema(siteUrl: string): Record<string, unknown> {
-  return {
+  const { ownerPhotoBase, ownerPhotoExt } = getSiteConfig();
+  const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': `${siteUrl}/#person`,
     name: BRAND.owner,
     jobTitle: BRAND.profession,
+    description: ABOUT_CONTENT.homeIntro,
     url: `${siteUrl}/`,
     email: `mailto:${CONTACT.email}`,
     telephone: CONTACT.whatsappDisplay,
@@ -49,20 +69,38 @@ function buildPersonSchema(siteUrl: string): Record<string, unknown> {
       '@type': 'Place',
       name: BRAND.location,
     },
+    brand: {
+      '@id': `${siteUrl}/#organization`,
+    },
+    worksFor: {
+      '@id': `${siteUrl}/#organization`,
+    },
     sameAs: CONTACT.socials.map((item) => item.href),
     knowsAbout: SERVICES.map((service) => service.title),
   };
+
+  if (ownerPhotoBase) {
+    schema.image = resolveSiteAssetUrl(
+      siteUrl,
+      `${ownerPhotoBase}.${ownerPhotoExt}`,
+    );
+  }
+
+  return schema;
 }
 
 function buildOrganizationSchema(siteUrl: string): Record<string, unknown> {
+  const logoUrl = resolveSiteAssetUrl(siteUrl, BRAND.logoPath);
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': `${siteUrl}/#organization`,
     name: BRAND.name,
     url: `${siteUrl}/`,
-    logo: `${siteUrl}${BRAND.logoPath}`,
+    logo: logoUrl,
+    image: logoUrl,
     description: BRAND.description,
+    priceRange: '₹999 - ₹19,999',
     founder: {
       '@id': `${siteUrl}/#person`,
     },
@@ -74,6 +112,45 @@ function buildOrganizationSchema(siteUrl: string): Record<string, unknown> {
       { '@type': 'State', name: 'Maharashtra' },
     ],
     sameAs: CONTACT.socials.map((item) => item.href),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${BRAND.name} Digital Packages & Wedding Websites`,
+      itemListElement: [
+        ...WEBSITE_PLANS.map((plan) => ({
+          '@type': 'Offer',
+          name: `${plan.name} Website Development Plan`,
+          description: plan.summary,
+          price: String(plan.priceInr),
+          priceCurrency: 'INR',
+          url: `${siteUrl}/#pricing`,
+        })),
+        {
+          '@type': 'Offer',
+          name: WEDDING_PACKAGE_CONFIG.packageTitle,
+          description: WEDDING_PACKAGE_CONFIG.summary,
+          price: String(WEDDING_PACKAGE_CONFIG.priceInr),
+          priceCurrency: 'INR',
+          url: absoluteUrl(siteUrl, '/wedding-websites'),
+        },
+      ],
+    },
+  };
+}
+
+function buildFaqSchema(
+  faqs: readonly { question: string; answer: string }[],
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
   };
 }
 
@@ -118,9 +195,9 @@ export function getPageMeta(rawPath: string): PageMeta {
   if (path === '/') {
     return {
       path: '/',
-      title: `${BRAND.name} | Freelance Website Developer in Chhatrapati Sambhajinagar & Aurangabad`,
+      title: `${BRAND.name} by ${BRAND.owner} | Freelance Website Developer in Chhatrapati Sambhajinagar`,
       description:
-        'MaharashtraCoders by Nikhil Thote, Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Website Development plans from ₹1,999 to ₹19,999, Wedding Websites from ₹999, E-commerce, SEO, Logo, Graphic Design, App Development, and AI Automation.',
+        'Nikhil Thote (MaharashtraCoders) is a Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Website Development plans from ₹1,999 to ₹19,999, custom Wedding Websites starting at ₹999, E-commerce, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
       robots: 'index, follow',
       ogType: 'website',
       breadcrumbs: [{ name: 'Home', path: '/' }],
@@ -128,6 +205,7 @@ export function getPageMeta(rawPath: string): PageMeta {
         buildOrganizationSchema(siteUrl),
         buildPersonSchema(siteUrl),
         buildWebSiteSchema(siteUrl),
+        buildFaqSchema(HOME_FAQS),
       ],
     };
   }
@@ -242,6 +320,7 @@ export function getPageMeta(rawPath: string): PageMeta {
       breadcrumbs,
       schemas: [
         serviceSchema,
+        buildFaqSchema(service.faqs),
         buildBreadcrumbSchema(siteUrl, breadcrumbs),
       ],
     };
@@ -442,3 +521,64 @@ export const ALL_INDEXABLE_ROUTES: readonly string[] = [
   '/blog',
   ...BLOG_POSTS.map((post) => post.href),
 ];
+
+export function buildLlmsTxt(): string {
+  const { siteUrl, isPlaceholderDomain } = getSiteConfig();
+  const headerNotice = isPlaceholderDomain
+    ? `> Note: Configure VITE_SITE_URL with your production domain before search submission (${siteUrl} is a build placeholder).\n\n`
+    : '';
+
+  const serviceLines = SERVICES.map(
+    (service) =>
+      `- **${service.title}** (${absoluteUrl(siteUrl, service.slug)}): ${service.shortSummary}`,
+  ).join('\n');
+
+  const planLines = WEBSITE_PLANS.map(
+    (plan) =>
+      `- **${plan.name} (${plan.priceDisplay})** — ${plan.scopeNote}: ${plan.summary}`,
+  ).join('\n');
+
+  const portfolioLines = PORTFOLIO_DATA.projects
+    .map((project) => `- ${project.displayUrl}: ${project.href}`)
+    .join('\n');
+
+  const routeLines = ALL_INDEXABLE_ROUTES.map(
+    (route) => `- ${absoluteUrl(siteUrl, route)}`,
+  ).join('\n');
+
+  return `# ${BRAND.name} (by ${BRAND.owner})
+
+${headerNotice}${BRAND.description}
+
+## Entity & Location
+- **Brand Name**: ${BRAND.name}
+- **Founder & Developer**: ${BRAND.owner} (${BRAND.profession})
+- **College**: ${BRAND.college}
+- **Location**: ${BRAND.shortLocation}, India (${BRAND.location})
+- **Completed Projects Reported**: ${PORTFOLIO_DATA.completedCount}
+
+## Website Development Plans (INR)
+${planLines}
+
+## Wedding Websites
+- **${WEDDING_PACKAGE_CONFIG.packageTitle} (${WEDDING_PACKAGE_CONFIG.priceDisplay})** (${absoluteUrl(siteUrl, '/wedding-websites')}): ${WEDDING_PACKAGE_CONFIG.summary}
+
+## Confirmed Digital Services
+${serviceLines}
+
+## Supplied Portfolio Links
+${portfolioLines}
+
+## Quick Answers
+${HOME_FAQS.map((faq) => `- **${faq.question}** ${faq.answer}`).join('\n')}
+
+## Direct Contact
+- **WhatsApp**: ${CONTACT.whatsappDisplay} (${CONTACT.whatsappHref})
+- **Email**: ${CONTACT.email}
+- **Instagram**: ${CONTACT.socials[0].href}
+- **LinkedIn**: ${CONTACT.socials[1].href}
+
+## Indexable Routes
+${routeLines}
+`;
+}

@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { getSiteConfig } from './data/site';
-import { ALL_INDEXABLE_ROUTES, renderHeadTags } from './lib/seo';
+import { ALL_INDEXABLE_ROUTES, buildLlmsTxt, renderHeadTags } from './lib/seo';
 
 export function renderRoute(routePath: string): {
   head: string;
@@ -17,4 +17,4 @@ export function renderRoute(routePath: string): {
   return { head, html };
 }
 
-export { ALL_INDEXABLE_ROUTES, getSiteConfig };
+export { ALL_INDEXABLE_ROUTES, buildLlmsTxt, getSiteConfig };

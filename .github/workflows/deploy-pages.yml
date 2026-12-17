@@ -44,6 +44,7 @@ jobs:
           VITE_SITE_URL: https://nikhil22330.github.io/maharashtracoders-website
           VITE_OWNER_PHOTO_BASE: /maharashtracoders-website/images/nikhil-thote
           VITE_OWNER_PHOTO_EXT: jpg
+          VITE_GOOGLE_SITE_VERIFICATION: ${{ vars.VITE_GOOGLE_SITE_VERIFICATION }}
         run: pnpm build
 
       - name: Upload artifact

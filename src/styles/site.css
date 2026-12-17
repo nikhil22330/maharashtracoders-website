@@ -1904,8 +1904,13 @@ textarea.form-control {
 }
 
 .pricing-card--tier-2 {
-  background: linear-gradient(170deg, #ffffff 0%, #f5f7fb 100%);
-  border-color: #d6dde8;
+  background: linear-gradient(170deg, #ffffff 0%, #f1f5fb 100%);
+  border-color: #cbd5e1;
+}
+
+.pricing-card--tier-2.is-active,
+.pricing-card--tier-2:hover {
+  border-color: #64748b;
 }
 
 .pricing-card--tier-2.is-active .pricing-feature-item,
@@ -1938,16 +1943,16 @@ textarea.form-control {
 
 .pricing-card--tier-4,
 .pricing-card--tier-5 {
-  overflow: hidden;
   color: #f4f5f8;
   border-color: rgba(148, 163, 184, 0.28);
 }
 
 .pricing-card--tier-4 {
+  overflow: hidden;
   background:
     radial-gradient(
       circle 260px at var(--card-px, 50%) var(--card-py, 35%),
-      rgba(129, 140, 248, 0.22),
+      rgba(129, 140, 248, 0.24),
       transparent 68%
     ),
     linear-gradient(155deg, #131624 0%, #1b2136 52%, #0e101a 100%);
@@ -1956,11 +1961,17 @@ textarea.form-control {
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
+.pricing-card--tier-4.is-active,
+.pricing-card--tier-4:hover {
+  border-color: rgba(129, 140, 248, 0.58);
+}
+
 .pricing-card--tier-5 {
+  overflow: visible;
   background:
     radial-gradient(
       circle 280px at var(--card-px, 50%) var(--card-py, 35%),
-      rgba(56, 189, 248, 0.26),
+      rgba(56, 189, 248, 0.28),
       transparent 65%
     ),
     linear-gradient(145deg, #090c15 0%, #121c33 48%, #0a1426 100%);
@@ -1975,9 +1986,10 @@ textarea.form-control {
   content: '';
   position: absolute;
   top: 0;
-  left: 12%;
-  right: 12%;
+  left: 14%;
+  right: 14%;
   height: 2px;
+  border-radius: var(--radius-pill);
   background: linear-gradient(
     90deg,
     transparent,
