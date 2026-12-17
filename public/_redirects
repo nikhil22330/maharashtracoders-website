@@ -1,0 +1,15 @@
+# Permanent 301 redirects for common variant / legacy paths (Netlify & Cloudflare Pages)
+/home                                  /                         301
+/index.html                            /                         301
+/about-me                              /about                    301
+/services/website-development          /website-development      301
+/services/ecommerce-development        /ecommerce-development    301
+/ecommerce-website-development         /ecommerce-development    301
+/services/seo-services                 /seo-services             301
+/services/logo-design                  /logo-design              301
+/services/graphic-design               /graphic-design           301
+/services/app-development              /app-development          301
+/services/ai-automation                /ai-automation            301
+/services/wedding-websites             /wedding-websites         301
+/contact-me                            /contact                  301
+/articles                              /blog                     301

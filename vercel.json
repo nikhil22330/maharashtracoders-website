@@ -1,0 +1,42 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/home", "destination": "/", "statusCode": 301 },
+    { "source": "/about-me", "destination": "/about", "statusCode": 301 },
+    { "source": "/services/website-development", "destination": "/website-development", "statusCode": 301 },
+    { "source": "/services/ecommerce-development", "destination": "/ecommerce-development", "statusCode": 301 },
+    { "source": "/ecommerce-website-development", "destination": "/ecommerce-development", "statusCode": 301 },
+    { "source": "/services/seo-services", "destination": "/seo-services", "statusCode": 301 },
+    { "source": "/services/logo-design", "destination": "/logo-design", "statusCode": 301 },
+    { "source": "/services/graphic-design", "destination": "/graphic-design", "statusCode": 301 },
+    { "source": "/services/app-development", "destination": "/app-development", "statusCode": 301 },
+    { "source": "/services/ai-automation", "destination": "/ai-automation", "statusCode": 301 },
+    { "source": "/services/wedding-websites", "destination": "/wedding-websites", "statusCode": 301 },
+    { "source": "/contact-me", "destination": "/contact", "statusCode": 301 },
+    { "source": "/articles", "destination": "/blog", "statusCode": 301 }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }
+      ]
+    }
+  ]
+}

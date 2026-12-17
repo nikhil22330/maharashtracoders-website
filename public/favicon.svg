@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MaharashtraCoders monogram">
+  <defs>
+    <linearGradient id="mcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <linearGradient id="mcAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#d4d4d8" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#mcBg)" />
+  <rect
+    x="1.5"
+    y="1.5"
+    width="61"
+    height="61"
+    rx="12.5"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.16"
+    stroke-width="1.5"
+  />
+  <path
+    d="M10 45V19h4.5l6 12.2L26.5 19H31v26h-4.2V27.8l-5.1 10.2h-2.4l-5.1-10.2V45Z"
+    fill="url(#mcAccent)"
+  />
+  <path
+    d="M52.5 24.4A9.2 11.2 0 1 0 52.5 39.6"
+    fill="none"
+    stroke="url(#mcAccent)"
+    stroke-width="4.4"
+    stroke-linecap="round"
+  />
+</svg>

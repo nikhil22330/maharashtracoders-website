@@ -1,0 +1,88 @@
+/* MaharashtraCoders Design System Tokens · Apple-inspired editorial craft for Nikhil Thote */
+
+:root {
+  /* Surfaces — strict Black, White & Neutral Gray */
+  --color-paper: oklch(99.4% 0 0);
+  --color-paper-2: oklch(96.8% 0 0);
+  --color-paper-3: oklch(93.6% 0 0);
+  --color-surface-dark: oklch(13% 0 0);
+  --color-surface-dark-2: oklch(20% 0 0);
+
+  /* Ink — crisp charcoal, black & neutral grays */
+  --color-ink: oklch(13% 0 0);
+  --color-ink-2: oklch(34% 0 0);
+  --color-muted: oklch(42% 0 0);
+  --color-ink-on-dark: oklch(99% 0 0);
+  --color-muted-on-dark: oklch(76% 0 0);
+
+  /* Hairlines, focus & feedback */
+  --color-rule: oklch(88% 0 0);
+  --color-rule-strong: oklch(75% 0 0);
+  --color-focus: oklch(15% 0 0);
+  --color-focus-on-dark: oklch(99% 0 0);
+  --color-accent: oklch(13% 0 0);
+  --color-accent-ink: oklch(99.4% 0 0);
+  --color-sheen: oklch(100% 0 0 / 0.14);
+  --color-error: oklch(46% 0.16 25);
+  --color-error-bg: oklch(97% 0.012 25);
+
+  /* Typography */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* Modular Type Scale */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.1875rem;
+  --text-title: 1.375rem;
+  --text-subhead: clamp(1.375rem, 2.2vw, 1.875rem);
+  --text-section: clamp(1.875rem, 3.2vw, 2.75rem);
+  --text-display-s: clamp(2.125rem, 4.2vw, 3.375rem);
+  --text-display: clamp(2.375rem, 5vw, 4.25rem);
+
+  /* Spacing Scale (4px rhythm) */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 128px;
+
+  /* Layout & Geometry */
+  --container-max: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --nav-height: 68px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+  --shadow-subtle: 0 1px 2px oklch(13% 0 0 / 0.06), 0 10px 28px oklch(13% 0 0 / 0.05);
+  --shadow-card-hover: 0 12px 32px oklch(13% 0 0 / 0.09), 0 2px 6px oklch(13% 0 0 / 0.05);
+  --shadow-card-active: 0 18px 44px oklch(13% 0 0 / 0.12), 0 0 0 1px oklch(13% 0 0 / 0.12);
+  --gradient-surface-soft: linear-gradient(145deg, oklch(99.6% 0 0) 0%, oklch(96.4% 0.004 260) 100%);
+  --gradient-accent-dark: linear-gradient(145deg, oklch(16% 0.008 265) 0%, oklch(10% 0.004 260) 100%);
+  --gradient-card-glow: radial-gradient(circle at 18% 0%, oklch(100% 0 0 / 0.18), transparent 58%);
+
+  /* Motion — Astryx duration & easing tokens */
+  --dur-micro: 130ms;
+  --dur-fast: 175ms;
+  --dur-short: 230ms;
+  --dur-medium-min: 310ms;
+  --dur-long: 410ms;
+  --ease-standard: cubic-bezier(0.24, 1, 0.4, 1);
+  --ease-entrance: cubic-bezier(0.24, 1, 0.4, 1);
+  --ease-move: cubic-bezier(0.24, 1, 0.4, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.6, 0.6);
+  --ease-out: var(--ease-standard);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+}
