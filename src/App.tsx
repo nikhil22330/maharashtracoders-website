@@ -4,7 +4,7 @@ import { getBlogPostBySlug } from './data/blog';
 import { getServiceBySlug } from './data/services';
 import { REDIRECT_RULES } from './data/site';
 import { trackPageView, trackServiceView } from './lib/analytics';
-import { RouterProvider, useRouter } from './lib/router';
+import { normalizePath, RouterProvider, useRouter } from './lib/router';
 import { initGsapScroll3D } from './lib/gsapScroll3D';
 import { getPageMeta, syncClientHead } from './lib/seo';
 import { AboutPage } from './pages/AboutPage';
@@ -103,7 +103,7 @@ interface AppProps {
 export function App({ initialPath }: AppProps) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const currentPath = window.location.pathname;
+    const currentPath = normalizePath(window.location.pathname);
     const meta = getPageMeta(currentPath);
     syncClientHead(meta.path);
     trackPageView(meta.path, meta.title);

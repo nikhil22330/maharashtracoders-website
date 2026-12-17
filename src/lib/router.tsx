@@ -22,11 +22,35 @@ const RouterContext = createContext<RouterContextValue>({
   navigate: () => {},
 });
 
+export function getBasePrefix(): string {
+  const raw = import.meta.env?.BASE_URL || '/';
+  if (raw === '/' || raw === '') return '';
+  return raw.replace(/\/+$/, '');
+}
+
 export function normalizePath(rawPath: string): string {
   const withoutHash = rawPath.split('#')[0] || '/';
   const withoutQuery = withoutHash.split('?')[0] || '/';
-  if (withoutQuery === '/' || withoutQuery === '') return '/';
-  return withoutQuery.replace(/\/+$/, '');
+  const basePrefix = getBasePrefix();
+  const stripped =
+    basePrefix && withoutQuery.startsWith(basePrefix)
+      ? withoutQuery.slice(basePrefix.length) || '/'
+      : withoutQuery;
+  if (stripped === '/' || stripped === '') return '/';
+  return stripped.replace(/\/+$/, '');
+}
+
+export function withBasePath(appPath: string): string {
+  if (
+    !appPath.startsWith('/') ||
+    appPath.startsWith('//')
+  ) {
+    return appPath;
+  }
+  const basePrefix = getBasePrefix();
+  if (!basePrefix) return appPath;
+  if (appPath === '/') return `${basePrefix}/`;
+  return `${basePrefix}${appPath}`;
 }
 
 function splitUrl(rawTo: string): {
@@ -99,7 +123,7 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
       (targetHash && currentHash !== targetHash)
     ) {
       const fullUrl = `${nextPath}${nextSearch}${targetHash ? `#${targetHash}` : ''}`;
-      window.history.pushState({}, '', fullUrl);
+      window.history.pushState({}, '', withBasePath(fullUrl));
       setPath(nextPath);
       setSearch(nextSearch);
       syncClientHead(nextPath);

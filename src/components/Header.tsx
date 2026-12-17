@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { SERVICES } from '../data/services';
 import { BRAND, PRIMARY_NAV } from '../data/site';
 import { useRouter } from '../lib/router';
+import { withBasePath } from '../lib/router';
 import { AppLink } from './AppLink';
 
 export function Header() {
@@ -61,7 +62,7 @@ export function Header() {
         >
           <span className="brand-mark-frame">
             <img
-              src={BRAND.logoPath}
+              src={withBasePath(BRAND.logoPath)}
               alt=""
               width={BRAND.logoWidth}
               height={BRAND.logoHeight}

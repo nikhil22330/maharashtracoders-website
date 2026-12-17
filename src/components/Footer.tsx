@@ -5,6 +5,7 @@ import {
   trackSocialClick,
   trackWhatsAppClick,
 } from '../lib/analytics';
+import { withBasePath } from '../lib/router';
 import { AppLink } from './AppLink';
 
 export function Footer() {
@@ -15,7 +16,7 @@ export function Footer() {
           <div className="footer-brand">
             <div className="footer-logo-frame">
               <img
-                src={BRAND.logoPath}
+                src={withBasePath(BRAND.logoPath)}
                 alt={BRAND.logoAlt}
                 width={BRAND.logoWidth}
                 height={BRAND.logoHeight}

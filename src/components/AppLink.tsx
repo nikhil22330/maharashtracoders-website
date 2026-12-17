@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, MouseEvent } from 'react';
-import { useRouter } from '../lib/router';
+import { useRouter, withBasePath } from '../lib/router';
 
 interface AppLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   href: string;
@@ -42,8 +42,11 @@ export function AppLink({
     navigate(href);
   };
 
+  const resolvedHref =
+    href.startsWith('/') && !href.startsWith('//') ? withBasePath(href) : href;
+
   return (
-    <a href={href} onClick={handleClick} {...rest}>
+    <a href={resolvedHref} onClick={handleClick} {...rest}>
       {children}
     </a>
   );
