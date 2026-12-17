@@ -165,7 +165,7 @@ export function ContactForm() {
     >
       <h2>Send an inquiry</h2>
       <p>
-        Share what you want to build with {BRAND.name}. Website plans start at ₹999; custom scopes are {BRAND.pricing}.
+        Share what you want to build with {BRAND.name}. Website plans start at ₹1,999 (Wedding Websites from ₹999); custom scopes are {BRAND.pricing}.
       </p>
 
       <div className="form-field">

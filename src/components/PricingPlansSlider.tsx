@@ -130,6 +130,34 @@ export function PricingPlansSlider() {
   });
   const suppressClickRef = useRef(false);
 
+  const updateCardInteractiveFx = useCallback(
+    (card: HTMLElement, clientX: number, clientY: number, tierLevel: number) => {
+      if (latestRef.current.prefersReduced || tierLevel < 4) return;
+      const rect = card.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const px = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      const py = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+      card.style.setProperty('--card-px', `${px.toFixed(1)}%`);
+      card.style.setProperty('--card-py', `${py.toFixed(1)}%`);
+      if (tierLevel === 5) {
+        const rx = ((py - 50) / 50) * -4.5;
+        const ry = ((px - 50) / 50) * 5.5;
+        card.style.setProperty('--card-rx', `${rx.toFixed(2)}deg`);
+        card.style.setProperty('--card-ry', `${ry.toFixed(2)}deg`);
+        card.classList.add('is-touch-reactive');
+      }
+    },
+    [],
+  );
+
+  const resetCardInteractiveFx = useCallback((card: HTMLElement) => {
+    card.style.setProperty('--card-px', '50%');
+    card.style.setProperty('--card-py', '35%');
+    card.style.setProperty('--card-rx', '0deg');
+    card.style.setProperty('--card-ry', '0deg');
+    card.classList.remove('is-touch-reactive');
+  }, []);
+
   const applyDomVisuals = useCallback((dragPx: number, dragging: boolean) => {
     const {
       activeIndex: curActive,
@@ -568,24 +596,74 @@ export function PricingPlansSlider() {
                         cardRefs.current[index] = el;
                       }}
                       data-plan-id={plan.id}
+                      data-plan-tier={plan.tierLevel}
                       data-slide-rot={visual.rotY.toFixed(1)}
                       data-slide-z={visual.zDepth.toFixed(1)}
                       style={
                         {
                           transform: visual.transform,
                           opacity: visual.cardOpacity,
+                          '--card-px': '50%',
+                          '--card-py': '35%',
+                          '--card-rx': '0deg',
+                          '--card-ry': '0deg',
                           transition: prefersReduced
                             ? 'none'
                             : 'transform 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease, border-color 180ms ease',
                         } as CSSProperties
                       }
-                      className={`pricing-card${isActive ? ' is-active' : ''}${
+                      className={`pricing-card pricing-card--tier-${plan.tierLevel}${isActive ? ' is-active' : ''}${
                         plan.highlighted ? ' is-highlighted' : ''
                       }`}
                       onMouseEnter={() => setHoveredIndex(index)}
-                      onMouseLeave={() =>
-                        setHoveredIndex((prev) => (prev === index ? null : prev))
-                      }
+                      onMouseLeave={(event) => {
+                        setHoveredIndex((prev) => (prev === index ? null : prev));
+                        if (plan.tierLevel >= 4) {
+                          resetCardInteractiveFx(event.currentTarget);
+                        }
+                      }}
+                      onPointerMove={(event) => {
+                        if (plan.tierLevel >= 4 && event.pointerType !== 'touch') {
+                          updateCardInteractiveFx(
+                            event.currentTarget,
+                            event.clientX,
+                            event.clientY,
+                            plan.tierLevel,
+                          );
+                        }
+                      }}
+                      onTouchStart={(event) => {
+                        const touch = event.touches[0];
+                        if (touch && plan.tierLevel >= 4) {
+                          updateCardInteractiveFx(
+                            event.currentTarget,
+                            touch.clientX,
+                            touch.clientY,
+                            plan.tierLevel,
+                          );
+                        }
+                      }}
+                      onTouchMove={(event) => {
+                        const touch = event.touches[0];
+                        if (touch && plan.tierLevel >= 4) {
+                          updateCardInteractiveFx(
+                            event.currentTarget,
+                            touch.clientX,
+                            touch.clientY,
+                            plan.tierLevel,
+                          );
+                        }
+                      }}
+                      onTouchEnd={(event) => {
+                        if (plan.tierLevel >= 4) {
+                          resetCardInteractiveFx(event.currentTarget);
+                        }
+                      }}
+                      onTouchCancel={(event) => {
+                        if (plan.tierLevel >= 4) {
+                          resetCardInteractiveFx(event.currentTarget);
+                        }
+                      }}
                       onClick={(event) => {
                         const target = event.target as HTMLElement | null;
                         if (!target?.closest('a, button')) {
@@ -598,11 +676,21 @@ export function PricingPlansSlider() {
                           <span className="pricing-tier">
                             {plan.tierNumber} · {plan.name}
                           </span>
-                          {plan.badge ? (
+                          {plan.tierLevel === 5 ? (
+                            <span className="pricing-badge pricing-badge--3d">
+                              <span className="tier-3d-cube" aria-hidden="true" />
+                              <span>{plan.badge}</span>
+                            </span>
+                          ) : plan.badge ? (
                             <span className="pricing-badge">{plan.badge}</span>
+                          ) : plan.tierLevel === 2 ? (
+                            <span className="pricing-style-tag pricing-style-tag--animated">
+                              <span className="tier-live-dot" aria-hidden="true" />
+                              <span>{plan.styleTag}</span>
+                            </span>
                           ) : (
                             <span className="pricing-configurable-tag">
-                              Configurable
+                              {plan.styleTag}
                             </span>
                           )}
                         </div>

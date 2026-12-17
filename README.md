@@ -24,7 +24,7 @@ Copy `.env.example` to `.env` before deploying to production:
 
 ## Configurable Content Modules
 
-- `src/data/plans.ts`: Website Development Plans (`Starter ₹999`, `Basic ₹1,499`, `Standard ₹1,999`, `Premium ₹2,499`, `Advanced ₹2,999`) with customizable feature lists, scope notes, and WhatsApp enquiry templates.
+- `src/data/plans.ts`: Website Development Plans (`Starter ₹1,999`, `Basic ₹3,999`, `Standard ₹7,999`, `Premium ₹12,999`, `Advanced ₹19,999`) with customizable feature lists, scope notes, and WhatsApp enquiry templates.
 - `src/data/wedding.ts`: Compact Wedding Website package (`₹999`, configurable features, and `demoUrl` field rendered inside `/wedding-websites`).
 
 ## 301 Redirects

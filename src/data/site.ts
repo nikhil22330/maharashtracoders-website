@@ -99,9 +99,9 @@ export const BRAND = {
   completedProjectsCount: 52,
   language: 'en',
   pricing: 'Quote on Request',
-  websitePlansSummary: '₹999 – ₹2,999',
+  websitePlansSummary: '₹1,999 – ₹19,999',
   description:
-    'MaharashtraCoders is the freelance digital studio of Nikhil Thote, a Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India. Services include Website Development plans starting at ₹999, custom Wedding Websites, E-commerce Website Development, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
+    'MaharashtraCoders is the freelance digital studio of Nikhil Thote, a Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India. Services include Website Development plans starting at ₹1,999, custom Wedding Websites starting at ₹999, E-commerce Website Development, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
 } as const;
 
 export const CONTACT = {

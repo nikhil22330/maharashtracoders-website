@@ -1872,6 +1872,249 @@ textarea.form-control {
   border-top-color: oklch(30% 0 0);
 }
 
+/* Progressive 5-Tier Visual Styles (Starter Basic -> Advanced 3D Flagship) */
+.pricing-card--tier-1 {
+  background: var(--color-paper);
+  box-shadow: var(--shadow-subtle);
+}
+
+.pricing-card--tier-1::before {
+  display: none;
+}
+
+.pricing-style-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-rule-strong);
+  background-color: var(--color-paper-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.tier-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #16a34a;
+  animation: tierDotPulse 2.2s ease-in-out infinite;
+}
+
+.pricing-card--tier-2 {
+  background: linear-gradient(170deg, #ffffff 0%, #f5f7fb 100%);
+  border-color: #d6dde8;
+}
+
+.pricing-card--tier-2.is-active .pricing-feature-item,
+.pricing-card--tier-2:hover .pricing-feature-item {
+  transform: translateX(2px);
+}
+
+.pricing-card--tier-2 .pricing-feature-item {
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.pricing-card--tier-3 {
+  overflow: hidden;
+}
+
+.pricing-card--tier-3::after {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 62%
+  );
+  transform: translateX(-60%);
+  pointer-events: none;
+  animation: tierSheenSweep 5.5s ease-in-out infinite;
+}
+
+.pricing-card--tier-4,
+.pricing-card--tier-5 {
+  overflow: hidden;
+  color: #f4f5f8;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.pricing-card--tier-4 {
+  background:
+    radial-gradient(
+      circle 260px at var(--card-px, 50%) var(--card-py, 35%),
+      rgba(129, 140, 248, 0.22),
+      transparent 68%
+    ),
+    linear-gradient(155deg, #131624 0%, #1b2136 52%, #0e101a 100%);
+  box-shadow:
+    0 24px 52px rgba(10, 14, 30, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.pricing-card--tier-5 {
+  background:
+    radial-gradient(
+      circle 280px at var(--card-px, 50%) var(--card-py, 35%),
+      rgba(56, 189, 248, 0.26),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #090c15 0%, #121c33 48%, #0a1426 100%);
+  border-color: rgba(99, 179, 237, 0.42);
+  box-shadow:
+    0 28px 64px rgba(6, 12, 28, 0.36),
+    inset 0 1px 0 rgba(186, 230, 253, 0.24);
+  transform-style: preserve-3d;
+}
+
+.pricing-card--tier-5::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(125, 211, 252, 0.9),
+    rgba(167, 139, 250, 0.9),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.pricing-card--tier-4 .pricing-tier,
+.pricing-card--tier-4 .pricing-summary,
+.pricing-card--tier-4 .pricing-billing,
+.pricing-card--tier-5 .pricing-tier,
+.pricing-card--tier-5 .pricing-summary,
+.pricing-card--tier-5 .pricing-billing {
+  color: #b8c1d9;
+}
+
+.pricing-card--tier-4 .pricing-price,
+.pricing-card--tier-4 .pricing-feature-item,
+.pricing-card--tier-4 .pricing-check-icon,
+.pricing-card--tier-5 .pricing-price,
+.pricing-card--tier-5 .pricing-feature-item,
+.pricing-card--tier-5 .pricing-check-icon {
+  color: #f8fafc;
+}
+
+.pricing-card--tier-4 .pricing-features,
+.pricing-card--tier-5 .pricing-features {
+  border-top-color: rgba(148, 163, 184, 0.24);
+}
+
+.pricing-card--tier-4 .pricing-scope-pill,
+.pricing-card--tier-5 .pricing-scope-pill {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #e2e8f0;
+}
+
+.pricing-card--tier-4 .pricing-badge {
+  background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+  color: #0f172a;
+}
+
+.pricing-badge--3d {
+  gap: 6px;
+  background: linear-gradient(135deg, #38bdf8, #a78bfa);
+  color: #060a14;
+}
+
+.tier-3d-cube {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #060a14;
+  border-radius: 2px;
+  display: inline-block;
+  animation: tierCubeSpin3D 3.6s linear infinite;
+}
+
+.pricing-card--tier-4 .btn,
+.pricing-card--tier-5 .btn {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #090d16;
+}
+
+.pricing-card--tier-4 .btn--quiet,
+.pricing-card--tier-5 .btn--quiet {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(226, 232, 240, 0.4);
+  color: #f8fafc;
+}
+
+.pricing-card--tier-4 .btn--quiet:hover,
+.pricing-card--tier-5 .btn--quiet:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+}
+
+/* Tier 5 real internal 3D Z-depth parallax on touch & pointer */
+.pricing-card--tier-5 .pricing-card-head,
+.pricing-card--tier-5 .pricing-features,
+.pricing-card--tier-5 .pricing-card-actions {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pricing-card--tier-5.is-active .pricing-card-head,
+.pricing-card--tier-5.is-touch-reactive .pricing-card-head {
+  transform: perspective(900px) rotateX(var(--card-rx, 0deg))
+    rotateY(var(--card-ry, 0deg)) translateZ(18px);
+}
+
+.pricing-card--tier-5.is-active .pricing-features,
+.pricing-card--tier-5.is-touch-reactive .pricing-features {
+  transform: perspective(900px) rotateX(var(--card-rx, 0deg))
+    rotateY(var(--card-ry, 0deg)) translateZ(10px);
+}
+
+.pricing-card--tier-5.is-active .pricing-card-actions,
+.pricing-card--tier-5.is-touch-reactive .pricing-card-actions {
+  transform: perspective(900px) rotateX(var(--card-rx, 0deg))
+    rotateY(var(--card-ry, 0deg)) translateZ(22px);
+}
+
+@keyframes tierDotPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+@keyframes tierSheenSweep {
+  0%,
+  65% {
+    transform: translateX(-65%);
+  }
+  100% {
+    transform: translateX(70%);
+  }
+}
+
+@keyframes tierCubeSpin3D {
+  0% {
+    transform: perspective(80px) rotateX(0deg) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(80px) rotateX(360deg) rotateY(360deg);
+  }
+}
+
 .pricing-feature-item {
   display: flex;
   align-items: flex-start;
@@ -2249,7 +2492,14 @@ textarea.form-control {
   .portfolio-open-pill,
   .blog-card,
   .pricing-card,
+  .pricing-card::after,
   .pricing-track,
+  .tier-live-dot,
+  .tier-3d-cube,
+  .pricing-card--tier-5 .pricing-card-head,
+  .pricing-card--tier-5 .pricing-features,
+  .pricing-card--tier-5 .pricing-card-actions,
+  .pricing-card--tier-2 .pricing-feature-item,
   .service-slide-slot,
   .hero-depth-stage,
   .slider-arrow-btn,
@@ -2267,6 +2517,14 @@ textarea.form-control {
 
   .tilt-surface,
   .pricing-card,
+  .pricing-card--tier-5.is-active .pricing-card-head,
+  .pricing-card--tier-5.is-touch-reactive .pricing-card-head,
+  .pricing-card--tier-5.is-active .pricing-features,
+  .pricing-card--tier-5.is-touch-reactive .pricing-features,
+  .pricing-card--tier-5.is-active .pricing-card-actions,
+  .pricing-card--tier-5.is-touch-reactive .pricing-card-actions,
+  .pricing-card--tier-2.is-active .pricing-feature-item,
+  .pricing-card--tier-2:hover .pricing-feature-item,
   .service-slide-slot,
   .hero-depth-stage,
   .hero-copy-3d,

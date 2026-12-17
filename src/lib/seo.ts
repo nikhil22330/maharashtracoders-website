@@ -120,7 +120,7 @@ export function getPageMeta(rawPath: string): PageMeta {
       path: '/',
       title: `${BRAND.name} | Freelance Website Developer in Chhatrapati Sambhajinagar & Aurangabad`,
       description:
-        'MaharashtraCoders by Nikhil Thote, Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Website Development plans from ₹999 to ₹2,999, custom Wedding Websites, E-commerce, SEO, Logo, Graphic Design, App Development, and AI Automation.',
+        'MaharashtraCoders by Nikhil Thote, Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Website Development plans from ₹1,999 to ₹19,999, Wedding Websites from ₹999, E-commerce, SEO, Logo, Graphic Design, App Development, and AI Automation.',
       robots: 'index, follow',
       ogType: 'website',
       breadcrumbs: [{ name: 'Home', path: '/' }],
@@ -160,7 +160,7 @@ export function getPageMeta(rawPath: string): PageMeta {
     return {
       path: '/contact',
       title: `Contact ${BRAND.owner} | Quote on Request | ${BRAND.name}`,
-      description: `Contact Nikhil Thote at MaharashtraCoders in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra via WhatsApp (${CONTACT.whatsappDisplay}), Email, or the project inquiry form. Website Development plans start at ₹999.`,
+      description: `Contact Nikhil Thote at MaharashtraCoders in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra via WhatsApp (${CONTACT.whatsappDisplay}), Email, or the project inquiry form. Website Development plans start at ₹1,999 and Wedding Websites start at ₹999.`,
       robots: 'index, follow',
       ogType: 'website',
       breadcrumbs,

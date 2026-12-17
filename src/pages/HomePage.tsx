@@ -213,8 +213,8 @@ export function HomePage() {
             </h2>
             <p className="section-lead">
               Every website, wedding invitation, online store, and SEO build is
-              crafted hands-on with transparent pricing starting from ₹999 and
-              direct communication on WhatsApp.
+              crafted hands-on with Website Development plans starting from ₹1,999,
+              Wedding Websites from ₹999, and direct communication on WhatsApp.
             </p>
             <div className="hero-meta-row" aria-label="Studio overview">
               <div className="hero-stat">

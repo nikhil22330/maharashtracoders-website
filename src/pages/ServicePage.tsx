@@ -55,7 +55,7 @@ export function ServicePage({ service }: ServicePageProps) {
             </a>
             {service.id === 'website-development' && (
               <AppLink href="/#pricing" className="btn btn--quiet">
-                Compare Plans (₹999–₹2,999)
+                Compare Plans (₹1,999–₹19,999)
               </AppLink>
             )}
           </div>
