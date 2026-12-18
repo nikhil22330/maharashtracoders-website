@@ -103,7 +103,7 @@ export const BRAND = {
   pricing: 'Quote on Request',
   websitePlansSummary: '₹1,999 – ₹19,999',
   description:
-    'MaharashtraCoders is the freelance digital studio of Nikhil Thote, a Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India. Services include Website Development plans starting at ₹1,999, custom Wedding Websites starting at ₹999, E-commerce Website Development, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
+    'MaharashtraCoders (Maharashtra Coders) is founded by Nikhil Thote, a Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India. Services include Website Development plans starting at ₹1,999, custom Wedding Websites starting at ₹999, E-commerce Website Development, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
 } as const;
 
 export const CONTACT = {
@@ -142,9 +142,9 @@ export interface FaqEntry {
 
 export const HOME_FAQS: readonly FaqEntry[] = [
   {
-    question: 'Who is behind MaharashtraCoders?',
+    question: 'Who is the founder of MaharashtraCoders (Maharashtra Coders)?',
     answer:
-      'MaharashtraCoders is founded and run by Nikhil Thote, a Freelance Website Developer from Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India, and a student at Shreeyash College. You can reach Nikhil directly on WhatsApp (+91 9373189188) or via email at nikhilthote03@gmail.com.',
+      'Nikhil Thote is the founder and owner of MaharashtraCoders (Maharashtra Coders), a Freelance Website Developer from Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India, and a student at Shreeyash College. You can reach Nikhil Thote directly on WhatsApp (+91 9373189188) or via email at nikhilthote03@gmail.com.',
   },
   {
     question: 'What website development plans and prices does MaharashtraCoders offer?',

@@ -56,7 +56,7 @@ function buildPersonSchema(siteUrl: string): Record<string, unknown> {
     '@type': 'Person',
     '@id': `${siteUrl}/#person`,
     name: BRAND.owner,
-    jobTitle: BRAND.profession,
+    jobTitle: `Founder of ${BRAND.name} & ${BRAND.profession}`,
     description: ABOUT_CONTENT.homeIntro,
     url: `${siteUrl}/`,
     email: `mailto:${CONTACT.email}`,
@@ -73,6 +73,9 @@ function buildPersonSchema(siteUrl: string): Record<string, unknown> {
       '@id': `${siteUrl}/#organization`,
     },
     worksFor: {
+      '@id': `${siteUrl}/#organization`,
+    },
+    owns: {
       '@id': `${siteUrl}/#organization`,
     },
     sameAs: CONTACT.socials.map((item) => item.href),
@@ -96,13 +99,17 @@ function buildOrganizationSchema(siteUrl: string): Record<string, unknown> {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': `${siteUrl}/#organization`,
     name: BRAND.name,
+    alternateName: 'Maharashtra Coders',
     url: `${siteUrl}/`,
     logo: logoUrl,
     image: logoUrl,
     description: BRAND.description,
     priceRange: '₹999 - ₹19,999',
     founder: {
+      '@type': 'Person',
       '@id': `${siteUrl}/#person`,
+      name: BRAND.owner,
+      url: `${siteUrl}/about`,
     },
     email: `mailto:${CONTACT.email}`,
     telephone: CONTACT.whatsappDisplay,
@@ -197,7 +204,7 @@ export function getPageMeta(rawPath: string): PageMeta {
       path: '/',
       title: `${BRAND.name} by ${BRAND.owner} | Freelance Website Developer in Chhatrapati Sambhajinagar`,
       description:
-        'Nikhil Thote (MaharashtraCoders) is a Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Website Development plans from ₹1,999 to ₹19,999, custom Wedding Websites starting at ₹999, E-commerce, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
+        'Nikhil Thote, founder of MaharashtraCoders (Maharashtra Coders), is a Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Website Development plans from ₹1,999 to ₹19,999, custom Wedding Websites starting at ₹999, E-commerce, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
       robots: 'index, follow',
       ogType: 'website',
       breadcrumbs: [{ name: 'Home', path: '/' }],
@@ -552,7 +559,7 @@ ${headerNotice}${BRAND.description}
 
 ## Entity & Location
 - **Brand Name**: ${BRAND.name}
-- **Founder & Developer**: ${BRAND.owner} (${BRAND.profession})
+- **Founder & Developer**: ${BRAND.owner} — Founder of ${BRAND.name} (Maharashtra Coders), ${BRAND.profession}
 - **College**: ${BRAND.college}
 - **Location**: ${BRAND.shortLocation}, India (${BRAND.location})
 - **Completed Projects Reported**: ${PORTFOLIO_DATA.completedCount}

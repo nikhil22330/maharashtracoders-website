@@ -26,7 +26,7 @@ export function AboutPage() {
           <OwnerPhoto
             priority
             reveal="hero-left"
-            caption={`${BRAND.owner} — ${BRAND.profession} (${BRAND.name})`}
+            caption={`${BRAND.owner} — Founder of ${BRAND.name} & ${BRAND.profession}`}
           />
 
           <div className="prose-stack hero-enter-right">
@@ -40,7 +40,7 @@ export function AboutPage() {
                 <dd className="fact-value">{BRAND.name}</dd>
               </div>
               <div className="fact-item">
-                <dt className="fact-term">Owner</dt>
+                <dt className="fact-term">Founder &amp; Owner</dt>
                 <dd className="fact-value">{BRAND.owner}</dd>
               </div>
               <div className="fact-item">
