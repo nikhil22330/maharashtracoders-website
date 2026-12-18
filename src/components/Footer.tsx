@@ -85,7 +85,7 @@ export function Footer() {
                   <a
                     href={social.href}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     className="footer-link"
                     onClick={() => trackSocialClick(social.id)}
                   >
@@ -99,7 +99,7 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>
-            {BRAND.name} by {BRAND.owner}
+            {BRAND.name} — Founded &amp; Built by {BRAND.owner}
           </span>
           <span>{BRAND.location}</span>
         </div>

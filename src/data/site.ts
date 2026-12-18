@@ -4,7 +4,7 @@ export interface NavItem {
 }
 
 export interface SocialLink {
-  id: 'instagram' | 'linkedin';
+  id: 'instagram' | 'linkedin' | 'github';
   label: string;
   href: string;
 }
@@ -88,22 +88,28 @@ export function getSiteConfig() {
 
 export const BRAND = {
   name: 'MaharashtraCoders',
+  domain: 'maharashtracoders.in',
   logoPath: '/images/maharashtracoders-logo.png',
   logoWidth: 1039,
   logoHeight: 836,
   logoAlt: 'MaharashtraCoders by Nikhil Thote logo',
   owner: 'Nikhil Thote',
-  profession: 'Freelance Website Developer',
+  profession: 'Frontend & Freelance Website Developer',
+  skillsSummary:
+    'React, TypeScript, Vite, JavaScript, HTML5, CSS3, Three.js, GSAP, UI/UX & Technical SEO',
+  education:
+    'Diploma in AI & ML (Ongoing) — Shreeyash College of Engineering & Technology (Polytechnic)',
   location: 'Chhatrapati Sambhajinagar, Maharashtra, India',
   shortLocation: 'Chhatrapati Sambhajinagar (Aurangabad), Maharashtra',
   alternativeLocation: 'Aurangabad, Maharashtra',
-  college: 'Shreeyash College, Chhatrapati Sambhajinagar',
+  college:
+    'Shreeyash College of Engineering & Technology (Polytechnic), Chhatrapati Sambhajinagar',
   completedProjectsCount: 52,
   language: 'en',
   pricing: 'Quote on Request',
   websitePlansSummary: '₹1,999 – ₹19,999',
   description:
-    'MaharashtraCoders (Maharashtra Coders) is founded by Nikhil Thote, a Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India. Services include Website Development plans starting at ₹1,999, custom Wedding Websites starting at ₹999, E-commerce Website Development, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
+    'MaharashtraCoders (Maharashtra Coders, maharashtracoders.in) is founded and built by Nikhil Thote, a Frontend & React Developer and Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India. Services include Website Development plans starting at ₹1,999, custom Wedding Websites starting at ₹999, E-commerce Website Development, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
 } as const;
 
 export const CONTACT = {
@@ -121,7 +127,12 @@ export const CONTACT = {
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      href: 'https://in.linkedin.com/in/nikhil-thote-2938633b6',
+      href: 'https://www.linkedin.com/in/nikhil-thote-2938633b6/',
+    },
+    {
+      id: 'github',
+      label: 'GitHub',
+      href: 'https://github.com/nikhil22330',
     },
   ] satisfies readonly SocialLink[],
 } as const;
@@ -144,12 +155,13 @@ export const HOME_FAQS: readonly FaqEntry[] = [
   {
     question: 'Who is the founder of MaharashtraCoders (Maharashtra Coders)?',
     answer:
-      'Nikhil Thote is the founder and owner of MaharashtraCoders (Maharashtra Coders), a Freelance Website Developer from Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India, and a student at Shreeyash College. You can reach Nikhil Thote directly on WhatsApp (+91 9373189188) or via email at nikhilthote03@gmail.com.',
+      'Nikhil Thote is the Founder, Creator, and Lead Developer of MaharashtraCoders (maharashtracoders.in). He is a Frontend & React Developer, Freelance Website Developer, and AI & ML Diploma student at Shreeyash College of Engineering & Technology (Polytechnic) in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Reach Nikhil directly on WhatsApp (+91 9373189188) or email nikhilthote03@gmail.com.',
   },
   {
-    question: 'Who is Nikhil Thote (Maharashtra Coders Freelancer)?',
+    question:
+      'Who is Nikhil Thote (Frontend Developer & Freelance Website Developer)?',
     answer:
-      'Nikhil Thote is the Founder of MaharashtraCoders (Maharashtra Coders) and a Freelance Website Developer from Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India. He builds business websites, e-commerce stores, custom wedding websites, SEO campaigns, mobile apps, and AI automation.',
+      'Nikhil Thote is a Frontend & React Developer and Freelancer from Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, working with React, TypeScript, Vite, JavaScript, HTML5, CSS3, Three.js, GSAP, and Technical SEO. Through his studio website MaharashtraCoders (maharashtracoders.in), he builds business websites, e-commerce stores, custom wedding websites, mobile apps, and AI automation.',
   },
   {
     question: 'What website development plans and prices does MaharashtraCoders offer?',

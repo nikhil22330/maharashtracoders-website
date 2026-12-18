@@ -113,11 +113,36 @@ function buildPersonSchema(siteUrl: string): Record<string, unknown> {
       '@id': `${siteUrl}/#organization`,
     },
     sameAs,
+    hasOccupation: [
+      {
+        '@type': 'Occupation',
+        name: 'Frontend Developer',
+        skills: BRAND.skillsSummary,
+      },
+      {
+        '@type': 'Occupation',
+        name: 'Freelance Website Developer',
+        occupationLocation: {
+          '@type': 'City',
+          name: 'Chhatrapati Sambhajinagar',
+        },
+      },
+    ],
     knowsAbout: [
-      ...SERVICES.map((service) => service.title),
+      'Frontend Development',
+      'React',
+      'TypeScript',
+      'Vite',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'Three.js',
+      'GSAP',
       'Freelance Web Development',
+      'Technical SEO',
       'MaharashtraCoders',
       'Maharashtra Coders',
+      ...SERVICES.map((service) => service.title),
     ],
   };
 
@@ -146,6 +171,9 @@ function buildOrganizationSchema(siteUrl: string): Record<string, unknown> {
       '@id': `${siteUrl}/#person`,
       name: BRAND.owner,
       url: `${siteUrl}/about`,
+    },
+    creator: {
+      '@id': `${siteUrl}/#person`,
     },
     email: `mailto:${CONTACT.email}`,
     telephone: CONTACT.whatsappDisplay,
@@ -209,6 +237,9 @@ function buildWebSiteSchema(siteUrl: string): Record<string, unknown> {
     creator: {
       '@id': `${siteUrl}/#person`,
     },
+    author: {
+      '@id': `${siteUrl}/#person`,
+    },
     publisher: {
       '@id': `${siteUrl}/#organization`,
     },
@@ -238,9 +269,9 @@ export function getPageMeta(rawPath: string): PageMeta {
   if (path === '/') {
     return {
       path: '/',
-      title: `${BRAND.name} by ${BRAND.owner} | Freelance Website Developer in Chhatrapati Sambhajinagar`,
+      title: `${BRAND.name} by ${BRAND.owner} | Frontend & Freelance Website Developer in Chhatrapati Sambhajinagar`,
       description:
-        'Nikhil Thote, founder of MaharashtraCoders (Maharashtra Coders), is a Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Website Development plans from ₹1,999 to ₹19,999, custom Wedding Websites starting at ₹999, E-commerce, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
+        'Nikhil Thote, Founder & Creator of MaharashtraCoders (maharashtracoders.in), is a Frontend & React Developer and Freelance Website Developer (Freelancer) in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Website plans ₹1,999–₹19,999 & Wedding Websites from ₹999.',
       robots: INDEX_ROBOTS,
       ogType: 'website',
       breadcrumbs: [{ name: 'Home', path: '/' }],
@@ -637,8 +668,11 @@ export function buildLlmsTxt(): string {
 ${headerNotice}${BRAND.description}
 
 ## Entity & Location
-- **Brand Name**: ${BRAND.name}
-- **Founder & Developer**: ${BRAND.owner} — Founder of ${BRAND.name} (Maharashtra Coders), ${BRAND.profession}
+- **Brand Name**: ${BRAND.name} (Maharashtra Coders · ${BRAND.domain})
+- **Founder, Creator & Lead Developer**: ${BRAND.owner} (${BRAND.profession})
+- **Frontend & Technical Skills**: ${BRAND.skillsSummary}
+- **Education**: ${BRAND.education}
+- **Portrait Photo**: ${resolveSiteAssetUrl(siteUrl, '/images/nikhil-thote.jpg')}
 - **College**: ${BRAND.college}
 - **Location**: ${BRAND.shortLocation}, India (${BRAND.location})
 - **Completed Projects Reported**: ${PORTFOLIO_DATA.completedCount}
@@ -659,10 +693,12 @@ ${portfolioLines}
 ${HOME_FAQS.map((faq) => `- **${faq.question}** ${faq.answer}`).join('\n')}
 
 ## Direct Contact
+- **Website**: ${siteUrl}/ (About Nikhil Thote: ${siteUrl}/about)
 - **WhatsApp**: ${CONTACT.whatsappDisplay} (${CONTACT.whatsappHref})
 - **Email**: ${CONTACT.email}
 - **Instagram**: ${CONTACT.socials[0].href}
 - **LinkedIn**: ${CONTACT.socials[1].href}
+- **GitHub**: ${CONTACT.socials[2].href}
 
 ## Indexable Routes
 ${routeLines}

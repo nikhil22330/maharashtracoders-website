@@ -65,13 +65,14 @@ export function HomePage() {
               className="hero-identity hero-enter"
               style={{ '--enter-step': 0 } as CSSProperties}
             >
-              {BRAND.name} by {BRAND.owner}
+              {BRAND.name} · Created by {BRAND.owner}
             </p>
             <h1
               className="hero-title hero-enter"
               style={{ '--enter-step': 1 } as CSSProperties}
             >
-              Freelance Website Developer in Chhatrapati Sambhajinagar
+              Frontend &amp; Freelance Website Developer in Chhatrapati
+              Sambhajinagar
             </h1>
             <p
               className="hero-summary hero-enter"
@@ -213,9 +214,10 @@ export function HomePage() {
               Built directly by {BRAND.owner} in Chhatrapati Sambhajinagar
             </h2>
             <p className="section-lead">
-              Every website, wedding invitation, online store, and SEO build is
-              crafted hands-on with Website Development plans starting from ₹1,999,
-              Wedding Websites from ₹999, and direct communication on WhatsApp.
+              Founded and coded by {BRAND.owner} ({BRAND.profession}): every
+              website, wedding invitation, online store, and SEO build is
+              crafted hands-on with Website Development plans from ₹1,999, Wedding
+              Websites from ₹999, and direct WhatsApp communication.
             </p>
             <div className="hero-meta-row" aria-label="Studio overview">
               <div className="hero-stat">
@@ -250,7 +252,9 @@ export function HomePage() {
       <section id="about-intro" className="section section--well">
         <div className="container about-split gsap-about-panel">
           <div>
-            <h2 className="section-title">About {BRAND.owner}</h2>
+            <h2 className="section-title">
+              About {BRAND.owner} — Founder &amp; Frontend Developer
+            </h2>
           </div>
           <div className="prose-stack">
             <p>{ABOUT_CONTENT.homeIntro}</p>

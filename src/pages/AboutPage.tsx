@@ -16,7 +16,8 @@ export function AboutPage() {
           <Breadcrumb items={meta.breadcrumbs} />
           <h1 className="page-hero-title">{ABOUT_CONTENT.headline}</h1>
           <p className="page-hero-lead">
-            Founder of {BRAND.name} in {BRAND.shortLocation}, India.
+            Frontend &amp; React Developer · Freelancer · Founder &amp; Creator
+            of {BRAND.name} ({BRAND.domain})
           </p>
         </div>
       </section>
@@ -36,16 +37,26 @@ export function AboutPage() {
 
             <dl className="facts-list">
               <div className="fact-item">
-                <dt className="fact-term">Brand Name</dt>
-                <dd className="fact-value">{BRAND.name}</dd>
+                <dt className="fact-term">Studio &amp; Website</dt>
+                <dd className="fact-value">
+                  {BRAND.name} ({BRAND.domain})
+                </dd>
               </div>
               <div className="fact-item">
-                <dt className="fact-term">Founder &amp; Owner</dt>
+                <dt className="fact-term">Founder &amp; Creator</dt>
                 <dd className="fact-value">{BRAND.owner}</dd>
               </div>
               <div className="fact-item">
-                <dt className="fact-term">College</dt>
-                <dd className="fact-value">{BRAND.college}</dd>
+                <dt className="fact-term">Roles</dt>
+                <dd className="fact-value">{BRAND.profession}</dd>
+              </div>
+              <div className="fact-item">
+                <dt className="fact-term">Frontend &amp; Tech Stack</dt>
+                <dd className="fact-value">{BRAND.skillsSummary}</dd>
+              </div>
+              <div className="fact-item">
+                <dt className="fact-term">Education</dt>
+                <dd className="fact-value">{BRAND.education}</dd>
               </div>
               <div className="fact-item">
                 <dt className="fact-term">Location</dt>
