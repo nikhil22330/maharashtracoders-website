@@ -10,7 +10,7 @@ interface OwnerPhotoProps {
 
 export function OwnerPhoto({
   priority = false,
-  caption = `${BRAND.owner} — ${BRAND.profession}`,
+  caption = `${BRAND.owner} — Founder of ${BRAND.name} & ${BRAND.profession}`,
   reveal = 'hero',
 }: OwnerPhotoProps) {
   const { ownerPhotoBase, ownerPhotoExt, ownerPhotoFormats } = getSiteConfig();
@@ -40,7 +40,7 @@ export function OwnerPhoto({
               )}
               <img
                 src={`${ownerPhotoBase}.${ownerPhotoExt}`}
-                alt={`${BRAND.owner} - ${BRAND.profession} in Chhatrapati Sambhajinagar`}
+                alt={`${BRAND.owner} - Founder of ${BRAND.name} (Maharashtra Coders) and ${BRAND.profession} in Chhatrapati Sambhajinagar`}
                 width={1500}
                 height={2000}
                 sizes="(max-width: 62rem) 100vw, 440px"
@@ -55,7 +55,7 @@ export function OwnerPhoto({
             <div
               className="photo-placeholder"
               role="img"
-              aria-label={`${BRAND.owner} - ${BRAND.profession} in Chhatrapati Sambhajinagar`}
+              aria-label={`${BRAND.owner} - Founder of ${BRAND.name} (Maharashtra Coders) and ${BRAND.profession} in Chhatrapati Sambhajinagar`}
             >
               <div>
                 <p className="photo-placeholder-title">{BRAND.owner}</p>

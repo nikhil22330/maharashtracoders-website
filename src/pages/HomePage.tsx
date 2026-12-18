@@ -202,7 +202,7 @@ export function HomePage() {
             <div className="hero-photo-float">
               <OwnerPhoto
                 reveal="up"
-                caption={`${BRAND.owner} — ${BRAND.profession} (${BRAND.shortLocation})`}
+                caption={`${BRAND.owner} — Founder of ${BRAND.name} & ${BRAND.profession} (${BRAND.shortLocation})`}
               />
             </div>
           </div>

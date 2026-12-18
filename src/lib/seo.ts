@@ -49,16 +49,50 @@ function resolveSiteAssetUrl(siteUrl: string, assetPath: string): string {
   }
 }
 
-function buildPersonSchema(siteUrl: string): Record<string, unknown> {
+const INDEX_ROBOTS =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+function buildPersonImageSchema(siteUrl: string): Record<string, unknown> | null {
   const { ownerPhotoBase, ownerPhotoExt } = getSiteConfig();
+  if (!ownerPhotoBase) return null;
+  const imageUrl = resolveSiteAssetUrl(
+    siteUrl,
+    `${ownerPhotoBase}.${ownerPhotoExt}`,
+  );
+  return {
+    '@type': 'ImageObject',
+    '@id': `${siteUrl}/#nikhil-photo`,
+    url: imageUrl,
+    contentUrl: imageUrl,
+    width: 1500,
+    height: 2000,
+    caption: `${BRAND.owner} — Founder of ${BRAND.name} (Maharashtra Coders) and ${BRAND.profession} in ${BRAND.location}`,
+    representativeOfPage: true,
+  };
+}
+
+function buildPersonSchema(siteUrl: string): Record<string, unknown> {
+  const personImage = buildPersonImageSchema(siteUrl);
+  const sameAs = Array.from(
+    new Set([
+      ...CONTACT.socials.map((item) => item.href),
+      'https://www.linkedin.com/in/nikhil-thote-2938633b6/',
+      'https://github.com/nikhil22330',
+    ]),
+  );
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': `${siteUrl}/#person`,
     name: BRAND.owner,
+    alternateName: [
+      `${BRAND.owner} ${BRAND.name}`,
+      `${BRAND.owner} Maharashtra Coders`,
+    ],
     jobTitle: `Founder of ${BRAND.name} & ${BRAND.profession}`,
     description: ABOUT_CONTENT.homeIntro,
-    url: `${siteUrl}/`,
+    url: `${siteUrl}/about`,
+    mainEntityOfPage: `${siteUrl}/about`,
     email: `mailto:${CONTACT.email}`,
     telephone: CONTACT.whatsappDisplay,
     affiliation: {
@@ -78,15 +112,17 @@ function buildPersonSchema(siteUrl: string): Record<string, unknown> {
     owns: {
       '@id': `${siteUrl}/#organization`,
     },
-    sameAs: CONTACT.socials.map((item) => item.href),
-    knowsAbout: SERVICES.map((service) => service.title),
+    sameAs,
+    knowsAbout: [
+      ...SERVICES.map((service) => service.title),
+      'Freelance Web Development',
+      'MaharashtraCoders',
+      'Maharashtra Coders',
+    ],
   };
 
-  if (ownerPhotoBase) {
-    schema.image = resolveSiteAssetUrl(
-      siteUrl,
-      `${ownerPhotoBase}.${ownerPhotoExt}`,
-    );
+  if (personImage) {
+    schema.image = personImage;
   }
 
   return schema;
@@ -205,13 +241,24 @@ export function getPageMeta(rawPath: string): PageMeta {
       title: `${BRAND.name} by ${BRAND.owner} | Freelance Website Developer in Chhatrapati Sambhajinagar`,
       description:
         'Nikhil Thote, founder of MaharashtraCoders (Maharashtra Coders), is a Freelance Website Developer in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Website Development plans from ₹1,999 to ₹19,999, custom Wedding Websites starting at ₹999, E-commerce, SEO Services, Logo Design, Graphic Design, App Development, and AI Automation.',
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS,
       ogType: 'website',
       breadcrumbs: [{ name: 'Home', path: '/' }],
       schemas: [
         buildOrganizationSchema(siteUrl),
         buildPersonSchema(siteUrl),
         buildWebSiteSchema(siteUrl),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': `${siteUrl}/#webpage`,
+          url: `${siteUrl}/`,
+          name: `${BRAND.name} by ${BRAND.owner} | Freelance Website Developer in Chhatrapati Sambhajinagar`,
+          description: BRAND.description,
+          about: { '@id': `${siteUrl}/#person` },
+          mainEntity: { '@id': `${siteUrl}/#organization` },
+          primaryImageOfPage: { '@id': `${siteUrl}/#nikhil-photo` },
+        },
         buildFaqSchema(HOME_FAQS),
       ],
     };
@@ -226,12 +273,22 @@ export function getPageMeta(rawPath: string): PageMeta {
       path: '/about',
       title: ABOUT_CONTENT.seoTitle,
       description: ABOUT_CONTENT.seoDescription,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS,
       ogType: 'website',
       breadcrumbs,
       schemas: [
         buildOrganizationSchema(siteUrl),
         buildPersonSchema(siteUrl),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          '@id': `${siteUrl}/about#profilepage`,
+          url: `${siteUrl}/about`,
+          name: ABOUT_CONTENT.seoTitle,
+          description: ABOUT_CONTENT.seoDescription,
+          mainEntity: { '@id': `${siteUrl}/#person` },
+          primaryImageOfPage: { '@id': `${siteUrl}/#nikhil-photo` },
+        },
         buildBreadcrumbSchema(siteUrl, breadcrumbs),
       ],
     };
@@ -246,7 +303,7 @@ export function getPageMeta(rawPath: string): PageMeta {
       path: '/contact',
       title: `Contact ${BRAND.owner} | Quote on Request | ${BRAND.name}`,
       description: `Contact Nikhil Thote at MaharashtraCoders in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra via WhatsApp (${CONTACT.whatsappDisplay}), Email, or the project inquiry form. Website Development plans start at ₹1,999 and Wedding Websites start at ₹999.`,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS,
       ogType: 'website',
       breadcrumbs,
       schemas: [
@@ -267,7 +324,7 @@ export function getPageMeta(rawPath: string): PageMeta {
       title: `Blog | Web Design, E-commerce & Local SEO Guides | ${BRAND.name}`,
       description:
         'Practical guides by Nikhil Thote at MaharashtraCoders on business websites, small business web design, e-commerce benefits, local SEO, and online growth in Maharashtra.',
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS,
       ogType: 'website',
       breadcrumbs,
       schemas: [
@@ -322,7 +379,7 @@ export function getPageMeta(rawPath: string): PageMeta {
       path: service.slug,
       title: service.seoTitle,
       description: service.seoDescription,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS,
       ogType: 'website',
       breadcrumbs,
       schemas: [
@@ -363,7 +420,7 @@ export function getPageMeta(rawPath: string): PageMeta {
         path: post.href,
         title: post.seoTitle,
         description: post.seoDescription,
-        robots: 'index, follow',
+        robots: INDEX_ROBOTS,
         ogType: 'article',
         breadcrumbs,
         schemas: [
@@ -392,8 +449,14 @@ export function renderHeadTags(rawPath: string): string {
     isPlaceholderDomain,
     gaMeasurementId,
     googleSiteVerification,
+    ownerPhotoBase,
+    ownerPhotoExt,
   } = getSiteConfig();
   const canonicalUrl = absoluteUrl(siteUrl, meta.path);
+  const portraitUrl = ownerPhotoBase
+    ? resolveSiteAssetUrl(siteUrl, `${ownerPhotoBase}.${ownerPhotoExt}`)
+    : resolveSiteAssetUrl(siteUrl, BRAND.logoPath);
+  const portraitAlt = `${BRAND.owner} — Founder of ${BRAND.name} (Maharashtra Coders) and ${BRAND.profession}`;
 
   const lines: string[] = [
     `<title>${escapeHtml(meta.title)}</title>`,
@@ -411,12 +474,20 @@ export function renderHeadTags(rawPath: string): string {
     `<meta property="og:type" content="${meta.ogType}" />`,
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
+    `<meta property="og:image" content="${escapeHtml(portraitUrl)}" />`,
+    `<meta property="og:image:secure_url" content="${escapeHtml(portraitUrl)}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
+    `<meta property="og:image:width" content="1500" />`,
+    `<meta property="og:image:height" content="2000" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(portraitAlt)}" />`,
     meta.robots.startsWith('noindex')
       ? ''
       : `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(portraitUrl)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(portraitAlt)}" />`,
   ];
 
   if (googleSiteVerification) {
@@ -443,8 +514,12 @@ export function renderHeadTags(rawPath: string): string {
 export function syncClientHead(rawPath: string): void {
   if (typeof document === 'undefined') return;
   const meta = getPageMeta(rawPath);
-  const { siteUrl } = getSiteConfig();
+  const { siteUrl, ownerPhotoBase, ownerPhotoExt } = getSiteConfig();
   const canonicalUrl = absoluteUrl(siteUrl, meta.path);
+  const portraitUrl = ownerPhotoBase
+    ? resolveSiteAssetUrl(siteUrl, `${ownerPhotoBase}.${ownerPhotoExt}`)
+    : resolveSiteAssetUrl(siteUrl, BRAND.logoPath);
+  const portraitAlt = `${BRAND.owner} — Founder of ${BRAND.name} (Maharashtra Coders) and ${BRAND.profession}`;
 
   document.title = meta.title;
 
@@ -481,7 +556,9 @@ export function syncClientHead(rawPath: string): void {
     'og:description',
     meta.description,
   );
-  setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary');
+  setMeta('meta[property="og:image"]', 'property', 'og:image', portraitUrl);
+  setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', portraitAlt);
+  setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
   setMeta(
     'meta[name="twitter:description"]',
@@ -489,6 +566,8 @@ export function syncClientHead(rawPath: string): void {
     'twitter:description',
     meta.description,
   );
+  setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', portraitUrl);
+  setMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', portraitAlt);
 
   const canonicalEl = document.head.querySelector<HTMLLinkElement>(
     'link[rel="canonical"]',

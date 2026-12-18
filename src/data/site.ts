@@ -147,6 +147,11 @@ export const HOME_FAQS: readonly FaqEntry[] = [
       'Nikhil Thote is the founder and owner of MaharashtraCoders (Maharashtra Coders), a Freelance Website Developer from Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India, and a student at Shreeyash College. You can reach Nikhil Thote directly on WhatsApp (+91 9373189188) or via email at nikhilthote03@gmail.com.',
   },
   {
+    question: 'Who is Nikhil Thote (Maharashtra Coders Freelancer)?',
+    answer:
+      'Nikhil Thote is the Founder of MaharashtraCoders (Maharashtra Coders) and a Freelance Website Developer from Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India. He builds business websites, e-commerce stores, custom wedding websites, SEO campaigns, mobile apps, and AI automation.',
+  },
+  {
     question: 'What website development plans and prices does MaharashtraCoders offer?',
     answer:
       'MaharashtraCoders offers five Website Development packages starting at ₹1,999 (Starter), ₹3,999 (Basic), ₹7,999 (Standard), ₹12,999 (Premium), and ₹19,999 (Advanced), with features and deliverables customizable per project brief.',
